@@ -1,0 +1,25 @@
+# Optional: deploy both parts on Render (render.com) as a Blueprint. Not tested by us; see LAUNCH.md.
+services:
+  - type: web
+    name: wattwise-ml
+    runtime: python
+    rootDir: wattwise_ml
+    plan: starter            # TensorFlow needs ~1 GB RAM; the free plan (512 MB) will likely run out
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  - type: web
+    name: wattwise-app
+    runtime: node
+    rootDir: wattwise_app
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ML_URL
+        sync: false          # paste the wattwise-ml URL here after it is live, e.g. https://wattwise-ml.onrender.com

@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+wattwise_ml/venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.warehouse.example
+
+# Node
+node_modules/
+wattwise_app/node_modules/
+wattwise_app/dist/
+
+# Python test and cache
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Generated cross-validation prediction outputs
+wattwise_ml/models/cv_predictions_daily_*.csv

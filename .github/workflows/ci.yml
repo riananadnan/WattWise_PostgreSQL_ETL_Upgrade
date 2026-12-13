@@ -1,0 +1,33 @@
+name: WattWise CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  ml-tests-and-frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ML dependencies
+        working-directory: wattwise_ml
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run ML tests
+        working-directory: wattwise_ml
+        run: pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: wattwise_app/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: wattwise_app
+        run: npm ci
+      - name: Build frontend
+        working-directory: wattwise_app
+        run: npm run build

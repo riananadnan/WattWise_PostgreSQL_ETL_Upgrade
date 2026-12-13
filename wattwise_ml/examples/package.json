@@ -1,0 +1,13 @@
+{
+  "name": "wattwise-backend-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example Node backend that proxies to the WattWise ML service",
+  "scripts": {
+    "start": "node node_express_proxy.js",
+    "offline": "node node_offline_cli.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
